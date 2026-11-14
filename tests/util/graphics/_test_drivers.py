@@ -116,6 +116,7 @@ video 65536 0 - Live 0x0000000000000000
 """
 
 
+@patch.object(drivers, "IS_LINUX", True)
 class TestGetNvidiaDriverInfo(unittest.TestCase):
     def setUp(self):
         # get_nvidia_driver_info() is cache_single'd, so without this the first
@@ -271,6 +272,7 @@ MODALIAS=pci:v000010DEd00002684sv00003842sd00001663bc03sc00i00
 """
 
 
+@patch.object(drivers, "IS_LINUX", True)
 class TestGetGpuInfo(unittest.TestCase):
     @patch("builtins.open", return_value=io.StringIO(SAMPLE_CARD_UEVENT))
     def test_reads_the_card_uevent_file(self, mock_open):
