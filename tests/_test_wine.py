@@ -192,6 +192,8 @@ class TestPinnedGeProton(TestCase):
             wine.wine().install_ge_proton(SimpleNamespace(), "GE-Proton11-7")
 
 
+@patch("lutris.util.wine.wine.IS_LINUX", True)
+@patch("lutris.runners.wine.IS_LINUX", True)
 class TestMissingWineVersion(TestCase):
     """A missing Wine version falls back to GE-Proton through umu, which would upgrade
     a plain Wine prefix to Proton for good."""

@@ -37,7 +37,7 @@ from lutris.runners.commands.wine import (  # noqa: F401 pylint: disable=unused-
     winetricks,
 )
 from lutris.runners.runner import RunDataDict, Runner
-from lutris.util import system
+from lutris.util import IS_LINUX, system
 from lutris.util.display import DISPLAY_MANAGER, get_default_dpi, is_display_x11
 from lutris.util.graphics import drivers, vkquery
 from lutris.util.http import HTTPError
@@ -483,7 +483,8 @@ class wine(Runner):
             "type": "bool",
             "warning": _get_esync_warning,
             "active": True,
-            "default": True,
+            "default": lambda: IS_LINUX,
+            "condition": lambda: IS_LINUX,  # Needs Linux's eventfd
             "help": _(
                 "Enable eventfd-based synchronization (esync). "
                 "This will increase performance in applications "
@@ -495,6 +496,7 @@ class wine(Runner):
             "label": _("Enable Fsync"),
             "type": "bool",
             "default": is_fsync_supported,
+            "condition": lambda: IS_LINUX,  # Needs Linux's futex_waitv
             "warning": _get_fsync_warning,
             "active": True,
             "help": _(
@@ -867,6 +869,10 @@ class wine(Runner):
 
         # Fallback to default version
         default_version = get_default_wine_version()
+        if default_version == "custom" and not self.runner_config.get("custom_wine_path"):
+            raise MissingExecutableError(
+                _("No Wine installation was found. Install Wine, or set the path of a custom Wine executable.")
+            )
         wine_path = self.get_path_for_version(default_version)
         if not system.path_exists(wine_path):
             raise MissingExecutableError(_("The Wine executable at '%s' is missing.") % wine_path)
