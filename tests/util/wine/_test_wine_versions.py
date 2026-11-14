@@ -12,6 +12,7 @@ LUTRIS_VERSIONS = ["wine-ge-8-26-x86_64", "lutris-7.2-2-x86_64", "lutris-GE-Prot
 SYSTEM_VERSIONS = ["winehq-staging", "system"]
 
 
+@patch.object(wine, "IS_LINUX", True)
 class TestInstalledWineVersions(unittest.TestCase):
     def get_versions(self, proton_versions, lutris_versions, system_versions):
         get_installed_wine_versions.cache_clear()
@@ -34,6 +35,7 @@ class TestInstalledWineVersions(unittest.TestCase):
         self.assertEqual(versions, [GE_PROTON_LATEST, "GE-Proton10-25", "lutris-7.2-2-x86_64"])
 
 
+@patch.object(wine, "IS_LINUX", True)
 class TestRefreshWineVersionCache(unittest.TestCase):
     def setUp(self):
         self.proton_versions = {"GE-Proton10-25": "/steam/GE-Proton10-25"}
