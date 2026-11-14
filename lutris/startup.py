@@ -19,6 +19,7 @@ from lutris.game import Game
 from lutris.runners.json import JSON_RUNNER_SYSTEM_DIR, JSON_RUNNER_USER_DIR, load_json_runners_from_dir
 from lutris.runners.yaml import YAML_RUNNER_SYSTEM_DIR, YAML_RUNNER_USER_DIR, load_yaml_runners_from_dir
 from lutris.services import DEFAULT_SERVICES
+from lutris.util import IS_LINUX
 from lutris.util.graphics import vkquery
 from lutris.util.graphics.gpu import preload_gpus
 from lutris.util.linux import LINUX_SYSTEM
@@ -78,6 +79,8 @@ def check_libs(all_components=False):
     This is purely diagnostic logging and is run on a background thread
     at startup so the expensive ldconfig parse doesn't block the UI.
     """
+    if not IS_LINUX:
+        return
     try:
         missing_libs = LINUX_SYSTEM.get_missing_libs()
         if all_components:
