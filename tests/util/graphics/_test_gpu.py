@@ -95,6 +95,7 @@ class TestVulkaninfo(unittest.TestCase):
         self.assertEqual(nvidia.name, "NVIDIA GeForce RTX 4090")
 
 
+@patch.object(gpu, "IS_LINUX", True)
 class TestGetGpuInfo(unittest.TestCase):
     @patch("builtins.open", return_value=io.StringIO("DRIVER=nvidia\nmalformed line\n"))
     def test_ignores_uevent_lines_without_a_separator(self, mock_open):
