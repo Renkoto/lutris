@@ -39,12 +39,12 @@ help:
 # ======
 
 test:
-	rm tests/fixtures/pga.db -f
+	rm -f tests/fixtures/pga.db
 	nose2
 
 cover:
-	rm tests/fixtures/pga.db -f
-	rm tests/coverage/ -rf
+	rm -f tests/fixtures/pga.db
+	rm -rf tests/coverage/
 	nose2 --with-coverage --cover-package=lutris --cover-html --cover-html-dir=tests/coverage
 
 # End-to-end checks against a throwaway profile: a fresh install and an
@@ -62,7 +62,7 @@ req-python:
 	 PyGObject pypresence moddb
 
 install-hooks:
-	ln -sf -t .git/hooks/ ../../.hooks/pre-commit
+	ln -sf ../../.hooks/pre-commit .git/hooks/pre-commit
 
 dev-ruff:
 	pip3 install ruff==0.12.1
