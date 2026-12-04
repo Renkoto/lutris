@@ -261,13 +261,13 @@ class steam(Runner):
     @property
     def suppressed_by_default(self) -> bool:
         """Show Steam by default only if its data directory exists; check_installed() can't tell,
-        because inside a Lutris Flatpak get_executable() returns xdg-open whether Steam is present
-        or not."""
+        because inside a Lutris Flatpak (Linux only) get_executable() returns xdg-open whether
+        Steam is present or not."""
         return get_steam_dir() is None
 
     def get_executable(self) -> str:
         if linux.LINUX_SYSTEM.is_flatpak():
-            # Fallback to xgd-open for Steam URIs in Flatpak
+            # Fall back to xdg-open for Steam URIs in Flatpak (Linux only)
             return system.find_required_executable("xdg-open")
         runner_executable = self.runner_config.get("runner_executable")
         if runner_executable and os.path.isfile(runner_executable):

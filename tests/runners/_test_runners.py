@@ -141,8 +141,8 @@ class SuppressionDefaultTest(DatabaseTester):
             self.assertFalse(self.is_suppressed("steam"))
 
     def test_steam_is_suppressed_by_default_without_its_data_dir(self):
-        """Inside a Lutris Flatpak, Steam's executable is xdg-open, so it always looks
-        installed; only its data directory shows whether the user really has Steam."""
+        """Inside a Lutris Flatpak (Linux only), Steam's executable is xdg-open, so it always
+        looks installed; only its data directory shows whether the user really has Steam."""
         with patch("lutris.runners.steam.get_steam_dir", return_value=None):
             self.assertTrue(self.is_suppressed("steam"))
 
