@@ -142,6 +142,7 @@ class TestHangingHelpers(TestCase):
 
         # Only processors that are not in the list need cpp
         with (
+            patch.object(fsync, "IS_LINUX", True),
             patch.object(fsync, "_NR_FUTEX_WAITV_PER_ARCH", {}),
             patch.object(fsync, "_get_futex_waitv_syscall", get_syscall),
         ):
